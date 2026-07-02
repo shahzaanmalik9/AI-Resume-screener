@@ -1,0 +1,21 @@
+<html>
+<head>
+    <title>AI Resume Screener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>AI Resume Screener</h2>
+        <p>Upload your resume here.</p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="resume" accept=".pdf">
+            <br><br>
+            <button type="submit">Upload Resume</button>
+        </form>
+
+    </div>
+</body>
+</html>

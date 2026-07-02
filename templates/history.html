@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h1>📜 Resume History</h1>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;margin:20px 0;">
+        <div style="background:#007BFF;color:white;padding:15px;border-radius:10px;width:22%;text-align:center;">
+            <h3>Total Resumes</h3>
+            <h2>{{ total_resumes }}</h2>
+        </div>
+
+        <div style="background:green;color:white;padding:15px;border-radius:10px;width:22%;text-align:center;">
+            <h3>Average ATS</h3>
+            <h2>{{ avg_ats }}%</h2>
+        </div>
+
+        <div style="background:orange;color:white;padding:15px;border-radius:10px;width:22%;text-align:center;">
+            <h3>Selected</h3>
+            <h2>{{ selected_count }}</h2>
+        </div>
+
+        <div style="background:red;color:white;padding:15px;border-radius:10px;width:22%;text-align:center;">
+            <h3>Need More Skills</h3>
+            <h2>{{ need_more_count }}</h2>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search Name, Email, Phone, Job..."
+        onkeyup="searchTable()"
+        style="width:60%;padding:10px;margin-bottom:20px;border-radius:8px;border:1px solid gray;"
+    >
+    <div style="overflow-x:auto;"></div>
+
+    <table id="historyTable" border="1" cellpadding="10">
+        <tr style="background:#007BFF; color:white;">
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Score</th>
+            <th>ATS</th>
+            <th>Level</th>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[4] }}%</td>
+            <td>{{ r[5] }}%</td>
+            <td>{{ r[6] }}</td>
+            <td>{{ r[7] }}</td>
+            <td>
+    {% if r[8] == "Selected for Interview" %}
+        <span style="background:green;color:white;padding:5px 10px;border-radius:20px;">
+            {{ r[8] }}
+        </span>
+    {% else %}
+        <span style="background:red;color:white;padding:5px 10px;border-radius:20px;">
+            {{ r[8] }}
+        </span>
+    {% endif %}
+</td>
+            <td>{{ r[9] }}</td>
+
+            <td>
+                <a href="/delete/{{ r[0] }}"
+                   onclick="return confirm('Are you sure you want to delete this record?');"
+                   style="background:red;color:white;padding:6px 12px;border-radius:6px;text-decoration:none;">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+    <br><br>
+
+    <a href="/download_history">
+        <button type="button"
+                style="background:green;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;">
+            📥 Download Excel
+        </button>
+    </a>
+
+    <br><br>
+
+    <form action="/delete_history" method="POST"
+          onsubmit="return confirm('Are you sure you want to delete all resume history?');">
+
+        <button type="submit"
+                style="background:red;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;">
+            🗑 Delete History
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/">
+    <button type="button"
+            style="background:#007BFF;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;">
+        ⬅ Back to Home
+    </button>
+</a>
+
+</div>
+
+<script>
+function searchTable() {
+
+    var input = document.getElementById("searchInput");
+    var filter = input.value.toUpperCase();
+
+    var table = document.getElementById("historyTable");
+    var tr = table.getElementsByTagName("tr");
+
+    for (var i = 1; i < tr.length; i++) {
+        var txt = tr[i].innerText.toUpperCase();
+
+        if (txt.indexOf(filter) > -1) {
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
