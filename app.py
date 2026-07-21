@@ -249,9 +249,9 @@ def upload():
 
         text_lower = text.lower()
 
-        lines = text.split("\n")
-        name = lines[0].strip() if lines else "Not Found"
 
+        lines = [line.strip() for line in text.split("\n") if line.strip()]
+        name = lines[0] if lines else "Not Found"
         email = "Not Found"
         phone = "Not Found"
         experience = "Fresher"

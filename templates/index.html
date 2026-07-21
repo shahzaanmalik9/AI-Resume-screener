@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
     <title>AI Resume Screener</title>
@@ -5,17 +6,21 @@
 </head>
 
 <body>
+
     <div class="container">
 
         <h2>AI Resume Screener</h2>
         <p>Upload your resume here.</p>
 
-        <form action="/upload" method="post" enctype="multipart/form-data">
-            <input type="file" name="resume" accept=".pdf">
-            <br><br>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="resume" accept=".pdf" required>
+
             <button type="submit">Upload Resume</button>
+
         </form>
 
     </div>
+
 </body>
 </html>
